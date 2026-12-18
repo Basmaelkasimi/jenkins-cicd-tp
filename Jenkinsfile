@@ -31,6 +31,15 @@ pipeline {
                     }
                 }
             }
+stage('Docker Build') {
+    agent { label 'docker' }
+
+    steps {
+        checkout scm
+
+        sh 'docker build -t jenkins-app:${BUILD_NUMBER} .'
+    }
+}
         }
     }
 }
